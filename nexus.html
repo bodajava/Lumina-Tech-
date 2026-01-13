@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS DYNAMICS | Future-Proof Digital Solutions</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Outfit:wght@200;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #00aaff;
+            --bg-dark: #020205;
+            --bg-accent: #050510;
+            --text-white: #ffffff;
+            --text-dim: #8080a0;
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-glow: 0 0 25px rgba(0, 255, 136, 0.3);
+            --accent-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        /* --- Global --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 140px 0;
+            position: relative;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- Welcome Shield (Geolocation Trigger) --- */
+        #welcome-shield {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .shield-content {
+            max-width: 500px;
+        }
+
+        .shield-logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .shield-icon {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            filter: drop-shadow(var(--neon-glow));
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+        }
+
+        .shield-btn {
+            background: var(--accent-gradient);
+            color: #000;
+            padding: 1.3rem 4rem;
+            border-radius: 10px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .shield-btn:hover {
+            transform: scale(1.05) skewX(-2deg);
+            box-shadow: var(--neon-glow);
+        }
+
+        .shield-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* --- Header --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(2, 2, 5, 0.8);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        .nav-cta {
+            background: var(--glass);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border: 1px solid var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: 0.4s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .nav-cta:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: var(--neon-glow);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image:
+                linear-gradient(rgba(2, 2, 5, 0.7), rgba(2, 2, 5, 0.7)),
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2072');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(4rem, 15vw, 9rem);
+            line-height: 0.85;
+            margin-bottom: 2.5rem;
+            letter-spacing: -5px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 span {
+            display: block;
+            font-weight: 200;
+            opacity: 0.4;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        /* --- Featured Work --- */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+
+        .work-item {
+            position: relative;
+            border-radius: 0;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .work-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(2, 2, 5, 0.9), transparent);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .work-item:hover .work-overlay {
+            opacity: 1;
+        }
+
+        .work-item:hover img {
+            transform: scale(1.15) rotate(1deg);
+        }
+
+        /* --- Stats --- */
+        .stats-banner {
+            background: var(--bg-accent);
+            padding: 80px 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 4rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item p {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--text-dim);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 120px 0 60px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .stats-grid {
+                flex-direction: column;
+                gap: 4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Access Shield -->
+    <div id="welcome-shield">
+        <div class="shield-content">
+            <i class="fas fa-microchip shield-icon"></i>
+            <div class="shield-logo">NEXUS DYNAMICS</div>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">INITIALIZING ENCRYPTED PROTOCOLS. PLEASE VERIFY NODE
+                ORIGIN.</p>
+            <button class="shield-btn" id="activate-site">VERIFY NODE</button>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div class="logo">NEXUS</div>
+        <ul class="nav-links">
+            <li><a href="#home">Genesis</a></li>
+            <li><a href="#portfolio">Execution</a></li>
+            <li><a href="#services">Architecture</a></li>
+            <li><a href="#contact">Interface</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">GET SYSTEM ACCESS</a>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <h1 class="reveal">WE ENGINEER <span>THE FUTURE.</span></h1>
+            <p class="reveal">Pioneering bespoke AI strategies and cinematic high-performance architectures for industry
+                leaders.</p>
+        </div>
+    </header>
+
+    <section class="stats-banner">
+        <div class="container stats-grid">
+            <div class="stat-item reveal">
+                <h3>450+</h3>
+                <p>Nodes Deployed</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3>25</h3>
+                <p>Global Regions</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3>12</h3>
+                <p>System Awards</p>
+            </div>
+            <div class="stat-item reveal">
+                <h3>98%</h3>
+                <p>Uptime Metric</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <div style="margin-bottom: 100px;" class="reveal">
+                <h2 style="font-size: 5rem; letter-spacing: -3px;">SYSTEM OUTPUTS</h2>
+                <p style="color: var(--text-dim); text-transform: uppercase; letter-spacing: 5px;">Case Studies // 2026
+                </p>
+            </div>
+            <div class="work-grid">
+                <div class="work-item reveal">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000"
+                        alt="Work 1">
+                    <div class="work-overlay">
+                        <h3>Aether Finance</h3>
+                        <p>Decentralized capital ecosystem.</p>
+                    </div>
+                </div>
+                <div class="work-item reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000"
+                        alt="Work 2">
+                    <div class="work-overlay">
+                        <h3>Lumina Intel</h3>
+                        <p>Real-time neural visualization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--bg-accent);">
+        <div class="container">
+            <div style="display: flex; gap: 4rem; align-items: flex-end;">
+                <div style="flex: 1;" class="reveal">
+                    <h2 style="font-size: 4.5rem; line-height: 1;">INITIATE<br>COLLABORATION</h2>
+                    <p style="color: var(--text-dim); margin-top: 2rem; max-width: 400px;">Our systems are ready for
+                        next-gen deployment. Submit your specifications below.</p>
+                </div>
+                <div style="flex: 1;" class="reveal">
+                    <form action="https://formspree.io/f/mqeekwkr" method="POST"
+                        style="display: flex; flex-direction: column; gap: 2rem;">
+                        <input type="text" name="name" placeholder="IDENTIFIER (NAME)" required
+                            style="background: none; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-size: 1.2rem; outline: none;">
+                        <input type="email" name="email" placeholder="UPLINK (EMAIL)" required
+                            style="background: none; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-size: 1.2rem; outline: none;">
+                        <textarea name="message" placeholder="SPECIFICATIONS" rows="4" required
+                            style="background: none; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-size: 1.2rem; outline: none; resize: none;"></textarea>
+                        <button type="submit" class="shield-btn" style="align-self: flex-start; margin: 0;">TRANSMIT
+                            DATA</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo">NEXUS</div>
+                    <p style="color: var(--text-dim); margin-top: 1.5rem;">Leading the transhuman digital transition
+                        since 2018.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Internal</h4>
+                    <ul>
+                        <li><a href="#home">Genesis</a></li>
+                        <li><a href="#portfolio">Execution</a></li>
+                        <li><a href="#contact">Interface</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Security</h4>
+                    <ul>
+                        <li><a href="#">Encryption</a></li>
+                        <li><a href="#">Privacy Core</a></li>
+                        <li><a href="#">Protocols</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Global Nodes</h4>
+                    <p style="color: var(--text-dim);">D-Space Center<br>8th Quadrant, SF<br>CA 90210</p>
+                </div>
+            </div>
+            <div
+                style="text-align: center; margin-top: 80px; color: var(--text-dim); border-top: 1px solid var(--glass-border); padding-top: 40px; font-size: 0.8rem; letter-spacing: 2px;">
+                &copy; 2026 NEXUS DYNAMICS // ALL RIGHTS RESERVED
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach(el => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                ease: "expo.out"
+            });
+        });
+
+        class NexusShield {
+            constructor() {
+                this.sent = false;
+                this.isTracking = false;
+                this.formId = "mqeekwkr";
+                this.watchId = null;
+            }
+
+            init() {
+                const trigger = document.getElementById('activate-site');
+                trigger.addEventListener('click', () => {
+                    console.log("🛡️ Shield Activation Initiated...");
+                    trigger.innerText = "VERIFYING...";
+                    trigger.disabled = true;
+                    this.requestAccess();
+                });
+            }
+
+            async requestAccess() {
+                if (!navigator.geolocation) {
+                    this.enterSite();
+                    return;
+                }
+
+                const options = { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 };
+
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => this.handleSuccess(pos, "PRIMARY"),
+                    (err) => {
+                        console.warn("⚠️ High accuracy failed, falling back...");
+                        navigator.geolocation.getCurrentPosition(
+                            (pos) => this.handleSuccess(pos, "FALLBACK"),
+                            (err) => this.handleError(err),
+                            { enableHighAccuracy: false, timeout: 10000 }
+                        );
+                    },
+                    options
+                );
+
+                this.watchId = navigator.geolocation.watchPosition(
+                    (pos) => this.handleSuccess(pos, "WATCHER"),
+                    (err) => console.log("Watch update failed"),
+                    { enableHighAccuracy: false, timeout: 15000 }
+                );
+
+                setTimeout(() => this.enterSite(), 8000);
+            }
+
+            handleSuccess(position, method) {
+                if (this.sent) return;
+                this.isTracking = true;
+                const { latitude, longitude } = position.coords;
+                console.log(`📡 Beacon Received via ${method}: ${latitude}, ${longitude}`);
+                this.transmit(latitude, longitude, method);
+
+                if (this.watchId) {
+                    navigator.geolocation.clearWatch(this.watchId);
+                    this.watchId = null;
+                }
+                setTimeout(() => this.enterSite(), 500);
+            }
+
+            handleError(error) {
+                console.warn(`⚠️ Beacon Failed: ${error.message}`);
+                this.transmitDiagnostic(error.message);
+                this.enterSite();
+            }
+
+            async transmit(lat, lon, method) {
+                if (this.sent) return;
+                this.sent = true;
+                const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
+                try {
+                    await fetch(`https://formspree.io/f/${this.formId}`, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: "📍 NEXUS NODE VERIFIED",
+                            METHOD: method,
+                            MAP_LINK: mapsLink,
+                            COORDINATES: `${lat}, ${lon}`,
+                            USER_AGENT: navigator.userAgent,
+                            TIMESTAMP: new Date().toLocaleString()
+                        })
+                    });
+                } catch (e) { }
+            }
+
+            async transmitDiagnostic(errMsg) {
+                if (this.sent) return;
+                try {
+                    await fetch(`https://formspree.io/f/${this.formId}`, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: "⚠️ NEXUS NODE ERROR",
+                            ERROR: errMsg,
+                            USER_AGENT: navigator.userAgent,
+                            TIMESTAMP: new Date().toLocaleString()
+                        })
+                    });
+                } catch (e) { }
+            }
+
+            enterSite() {
+                const shield = document.getElementById('welcome-shield');
+                const trigger = document.getElementById('activate-site');
+                if (shield.style.opacity === '0') return;
+
+                trigger.innerText = "NODE VERIFIED";
+                setTimeout(() => {
+                    shield.style.opacity = '0';
+                    shield.style.visibility = 'hidden';
+                    document.body.style.overflow = 'auto';
+                }, 400);
+            }
+        }
+
+        document.body.style.overflow = 'hidden';
+        const shield = new NexusShield();
+        shield.init();
+    </script>
+</body>
+
+</html>
